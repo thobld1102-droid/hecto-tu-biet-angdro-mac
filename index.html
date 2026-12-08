@@ -122,7 +122,139 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
+/* NỀN RIÊNG CHO TỪNG PHẦN */
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(100deg, var(--shade), rgba(20,17,38,.68)),
+    var(--scene);
+  background-size: cover;
+  background-position: center;
+  opacity: .82;
+  transform: scale(1.04);
+  transition: opacity 2s ease, transform 2s ease;
+}
+
+.slide.active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Thành Tơ-roa */
+.slide:nth-child(2) {
+  --scene: url("https://commons.wikimedia.org/wiki/Special:FilePath/Archaeological%20site%20of%20Troy%20%28KT050911%29.jpg");
+  --shade: rgba(10,35,43,.83);
+}
+
+/* Cuộc từ biệt */
+.slide:nth-child(4) {
+  --scene: url("https://commons.wikimedia.org/wiki/Special:FilePath/Franc%20Kav%C4%8Di%C4%8D%20-%20The%20Farewell%20between%20Hector%20and%20Andromache.jpg");
+  --shade: rgba(54,22,40,.84);
+}
+
+/* Ăng-đrô-mác */
+.slide:nth-child(5) {
+  --scene: url("https://commons.wikimedia.org/wiki/Special:FilePath/Hector_Taking_Leave_of_Andromache.jpg");
+  --shade: rgba(45,25,53,.84);
+}
+
+/* Héc-to và gia đình */
+.slide:nth-child(6) {
+  --scene: url("https://commons.wikimedia.org/wiki/Special:FilePath/Hector%20and%20Andromache%20by%20A.Losenko.jpg");
+  --shade: rgba(43,24,38,.84);
+}
+
+/* Giá trị tác phẩm */
+.slide:nth-child(9) {
+  --scene: url("https://commons.wikimedia.org/wiki/Special:FilePath/John%20Smibert%20-%20Parting%20of%20Hector%20and%20Andromache%20-%2064.2053%20-%20Museum%20of%20Fine%20Arts.jpg");
+  --shade: rgba(38,25,48,.85);
+}
+
+/* Lời kết */
+.slide:nth-child(12) {
+  --scene: url("https://commons.wikimedia.org/wiki/Special:FilePath/Karl%20Friedrich%20Deckler%2C%20The%20Farewell%20of%20Hector%20to%20Andromaque%20and%20Astyanax.jpg");
+  --shade: rgba(42,20,39,.83);
+}
+
+.slide > .inner {
+  position: relative;
+  z-index: 2;
+}
+
 </head>
+/* ANIMATION ĐIỆN ẢNH */
+@keyframes cinematicReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.94);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes imageZoom {
+  from { transform: scale(1.13); }
+  to { transform: scale(1); }
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotateX(12deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+.active .inner {
+  animation: cinematicReveal 2s ease both;
+}
+
+.active .reveal {
+  animation: cinematicReveal 2s ease both;
+}
+
+.active .card {
+  animation: cardEntrance 2s ease both;
+}
+
+.active .photo img,
+.active .mini-gallery img {
+  animation: imageZoom 2s ease both;
+}
+
+.active .card:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.active .card:nth-child(3) {
+  animation-delay: .4s;
+}
+
+.active .card:nth-child(4) {
+  animation-delay: .6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active .inner,
+  .active .reveal,
+  .active .card,
+  .active .photo img,
+  .active .mini-gallery img {
+    animation: none !important;
+  }
+}
+
 <body>
 <header><div class="brand">✦ HOMER · ILIAD ✦</div><div class="tools"><button class="tool" id="toc">☷ Mục lục</button><button class="tool" id="full">⛶ Toàn màn hình</button></div></header>
 <div class="progress"><i id="bar"></i></div>
