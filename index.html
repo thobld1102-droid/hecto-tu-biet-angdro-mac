@@ -1,6 +1,73 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
+<head>/* ANIMATION ĐIỆN ẢNH */
+@keyframes cinematicReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.94);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes imageZoom {
+  from { transform: scale(1.13); }
+  to { transform: scale(1); }
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotateX(12deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+.active .inner {
+  animation: cinematicReveal 2s ease both;
+}
+
+.active .reveal {
+  animation: cinematicReveal 2s ease both;
+}
+
+.active .card {
+  animation: cardEntrance 2s ease both;
+}
+
+.active .photo img,
+.active .mini-gallery img {
+  animation: imageZoom 2s ease both;
+}
+
+.active .card:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.active .card:nth-child(3) {
+  animation-delay: .4s;
+}
+
+.active .card:nth-child(4) {
+  animation-delay: .6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active .inner,
+  .active .reveal,
+  .active .card,
+  .active .photo img,
+  .active .mini-gallery img {
+    animation: none !important;
+  }
+}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17142b">
@@ -186,74 +253,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 }
 
 </head>
-/* ANIMATION ĐIỆN ẢNH */
-@keyframes cinematicReveal {
-  from {
-    opacity: 0;
-    transform: translateY(35px) scale(.94);
-    filter: blur(7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
 
-@keyframes imageZoom {
-  from { transform: scale(1.13); }
-  to { transform: scale(1); }
-}
-
-@keyframes cardEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(30px) rotateX(12deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotateX(0);
-  }
-}
-
-.active .inner {
-  animation: cinematicReveal 2s ease both;
-}
-
-.active .reveal {
-  animation: cinematicReveal 2s ease both;
-}
-
-.active .card {
-  animation: cardEntrance 2s ease both;
-}
-
-.active .photo img,
-.active .mini-gallery img {
-  animation: imageZoom 2s ease both;
-}
-
-.active .card:nth-child(2) {
-  animation-delay: .2s;
-}
-
-.active .card:nth-child(3) {
-  animation-delay: .4s;
-}
-
-.active .card:nth-child(4) {
-  animation-delay: .6s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .active .inner,
-  .active .reveal,
-  .active .card,
-  .active .photo img,
-  .active .mini-gallery img {
-    animation: none !important;
-  }
-}
 
 <body>
 <header><div class="brand">✦ HOMER · ILIAD ✦</div><div class="tools"><button class="tool" id="toc">☷ Mục lục</button><button class="tool" id="full">⛶ Toàn màn hình</button></div></header>
